@@ -111,7 +111,12 @@
     .ms-box {
       background-color: var(--bg-panel);
       border: 2px solid var(--border-main);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+    }
+    .ms-header-bar {
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      z-index: 10;
     }
     .ms-card {
       background-color: var(--bg-card);
@@ -284,20 +289,20 @@
 
     <!-- Cell 2: Middle Diary Bar -->
     <div id="diaryHeaderCell" class="ms-header-bar px-4 py-2.5 flex items-center justify-between gap-2 flex-wrap sm:flex-nowrap" style="border-color: var(--border-main);">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="pixel-font text-xs sm:text-sm font-bold truncate" style="color: var(--accent-1);">★ MYSPACE DIARY</span>
-        <span id="headerDateBadge" class="hidden sm:inline-block text-[11px] px-2 py-0.5 rounded border header-muted shrink-0" style="border-color: var(--border-main); color: var(--text-muted);"></span>
-        <button type="button" id="weatherBadgeBtn" title="Change location or temperature unit" class="text-[11px] px-2 py-0.5 rounded border flex items-center gap-1 transition hover:opacity-85 shrink-0" style="border-color: var(--border-main); background: var(--bg-card); color: var(--text-main);">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <span class="pixel-font text-xs font-bold shrink-0" style="color: var(--accent-1);">★ DIARY</span>
+        <span id="headerDateBadge" class="hidden sm:inline-block text-[11px] font-medium px-2 py-0.5 rounded border shrink-0" style="border-color: var(--border-main); background: var(--bg-card); color: var(--text-main);"></span>
+        <button type="button" id="weatherBadgeBtn" title="Change location or temperature unit" class="text-[11px] font-medium px-2 py-0.5 rounded border flex items-center gap-1 transition hover:opacity-85 shrink-0" style="border-color: var(--border-main); background: var(--bg-card); color: var(--text-main);">
           <i id="weatherIcon" data-lucide="cloud-sun" class="w-3.5 h-3.5" style="color: var(--accent-1);"></i>
           <span id="weatherTempText">--°</span>
-          <span id="weatherLocText" class="hidden md:inline opacity-75 truncate max-w-[95px]">Location</span>
+          <span id="weatherLocText" class="hidden lg:inline truncate max-w-[95px]">Location</span>
         </button>
       </div>
 
-      <div class="flex items-center gap-1.5">
+      <div class="flex items-center gap-1.5 shrink-0">
         <div class="relative hidden sm:block">
-          <i data-lucide="search" class="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 opacity-60"></i>
-          <input id="searchInput" type="text" placeholder="Search entries..." class="pl-8 pr-2.5 py-1 text-xs rounded-md border w-36 lg:w-44 focus:outline-none" style="background: var(--bg-input); border-color: var(--border-main); color: var(--text-main);" />
+          <i data-lucide="search" class="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 opacity-70"></i>
+          <input id="searchInput" type="text" placeholder="Search..." class="pl-7 pr-2 py-1 text-xs rounded-md border w-24 lg:w-36 focus:outline-none" style="background: var(--bg-input); border-color: var(--border-main); color: var(--text-main);" />
         </div>
         <button type="button" id="openSyncBtn" class="p-1.5 rounded-md border transition hover:opacity-85" style="background: var(--bg-card); border-color: var(--border-main); color: var(--text-main);" title="Sync Across Devices">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
@@ -1170,7 +1175,7 @@
           target.style.setProperty('--bg-input', mixHex(c.bgPage, c.bgPanel, 0.5));
           target.style.setProperty('--header-bg', mixHex(c.bgPanel, c.bgPage, 0.4));
           target.style.setProperty('--border-main', mixHex(c.bgPanel, c.textMain, 0.22));
-          target.style.setProperty('--text-muted', mixHex(c.textMain, c.bgPanel, 0.38));
+          target.style.setProperty('--text-muted', mixHex(c.textMain, c.bgPanel, 0.20));
           target.style.setProperty('--bubble-user', mixHex(c.bgPanel, c.accent2, 0.16));
           target.style.setProperty('--bubble-ai', mixHex(c.bgPanel, c.accent1, 0.14));
         } else {

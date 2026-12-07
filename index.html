@@ -1015,8 +1015,23 @@
 
       function saveState() {
         try {
+          state.sync = state.sync || {};
+          state.sync.lastUpdatedAt = Date.now();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {}
+      }
+
+      let autoPushTimer = null;
+      function scheduleAutoPush() {
+        clearTimeout(autoPushTimer);
+        autoPushTimer = setTimeout(() => {
+          if (typeof fbUser !== 'undefined' && fbUser && typeof fbDb !== 'undefined' && fbDb) {
+            pushToFirebase(true);
+          }
+          if (state.sync?.rtdbAutoSync && state.sync?.rtdbUrl) {
+            pushToRtdb(true);
+          }
+        }, 800);
       }
 
       let state = loadState();
@@ -1087,6 +1102,12 @@
               lockScreen.classList.add('hidden');
               enteredPin = '';
               renderLockScreen();
+              if (state.sync?.rtdbAutoSync && state.sync?.rtdbUrl) {
+                pullFromRtdb(true, true);
+              }
+              if (fbUser && fbDb) {
+                pullFromFirebase(true);
+              }
             }, 120);
           } else {
             pinError.textContent = 'Wrong passcode — try again!';
@@ -1204,6 +1225,7 @@
           state.customColors = null;
           saveState();
           applyTheme();
+          scheduleAutoPush();
         });
       });
 
@@ -1217,6 +1239,7 @@
         };
         saveState();
         applyTheme();
+        scheduleAutoPush();
       }
       ['colorAccent1', 'colorAccent2', 'colorBgPage', 'colorBgPanel', 'colorTextMain'].forEach(id => {
         document.getElementById(id).addEventListener('input', onCustomColorChange);
@@ -1225,6 +1248,7 @@
         state.customColors = null;
         saveState();
         applyTheme();
+        scheduleAutoPush();
         showToast('Colors reset to theme default');
       });
 
@@ -1798,6 +1822,7 @@
             saveState();
             renderEntries();
             renderMiniCalendar();
+            scheduleAutoPush();
             showToast('Entry deleted');
           });
         });
@@ -2130,6 +2155,7 @@
         renderChat();
         settingsModal.classList.add('hidden');
         settingsModal.classList.remove('flex');
+        scheduleAutoPush();
         showToast('Settings saved!');
       });
 
@@ -2212,6 +2238,7 @@
         saveState();
         applyWritingFont();
         renderEntries();
+        scheduleAutoPush();
       });
 
       // ==================== WEATHER & LOCATIONS ====================
@@ -2687,7 +2714,7 @@
         }
       }
 
-      async function pullFromRtdb(silent) {
+      async function pullFromRtdb(silent, onlyIfNewer) {
         const baseUrl = (document.getElementById('rtdbUrlInput')?.value || state.sync?.rtdbUrl || '').trim().replace(/\/+$/, '');
         const pathKey = (document.getElementById('rtdbPathInput')?.value || state.sync?.rtdbPath || 'my_diary').trim().replace(/[^a-zA-Z0-9_-]/g, '_');
         if (!baseUrl) { if (!silent) showToast('Enter your Firebase Realtime Database URL'); return; }
@@ -2699,7 +2726,14 @@
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
           if (data) {
+            if (onlyIfNewer && data.updatedAt && state.sync.lastUpdatedAt && data.updatedAt <= state.sync.lastUpdatedAt) {
+              return;
+            }
             applyImportedState(data);
+            if (data.updatedAt) {
+              state.sync.lastUpdatedAt = data.updatedAt;
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            }
             document.getElementById('rtdbStatusBadge').textContent = 'Pulled ✓';
             if (!silent) showToast('Pulled latest diary from Firebase!');
           } else if (!silent) {

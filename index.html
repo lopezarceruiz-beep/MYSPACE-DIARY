@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MySpace_Diary</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>xX_MySpace_Diary_Xx — Private Profile</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
@@ -117,6 +119,8 @@
       -webkit-font-smoothing: antialiased;
       position: relative;
       z-index: 10;
+      padding-top: max(calc(env(safe-area-inset-top, 0px) + 12px), 32px) !important;
+      padding-bottom: 12px !important;
     }
     .ms-card {
       background-color: var(--bg-card);
